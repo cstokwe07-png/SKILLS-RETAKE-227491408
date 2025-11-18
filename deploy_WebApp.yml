@@ -1,0 +1,18 @@
+---
+- hosts: webservers
+  
+  tasks:
+  - name: Add lines to docker file
+    lineinfile:
+      path: "/home/devasc/Documents/skills_exam/ansible-project/Dockerfile"
+      line: |
+        FROM httpd:2.4-alpine
+        COPY ./WebApp/index.html /usr/local/apache2/htdocs/
+        EXPOSE 80
+        CMD ["httpd-foreground"]
+
+  - name: Build skills:v1
+    command: docker build -t webapp /home/devasc/Documents/skills_exam/ansible-project/    
+
+  - name: run dockerfile
+    command: docker run -t -d -p 8081:80 --name hey webapp
